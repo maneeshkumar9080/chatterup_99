@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatterUp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <main class="app-shell">
+      <aside class="panel panel-users">
+        <h2>Online Now</h2>
+        <p id="userCount" class="user-count">0 people here</p>
+        <ul id="onlineUsers" class="online-users"></ul>
+
+        <h3>Live Activity</h3>
+        <ul id="activityFeed" class="activity-feed"></ul>
+      </aside>
+
+      <section class="panel panel-chat">
+        <header class="chat-header">
+          <div>
+            <h1>ChatterUp</h1>
+            <p id="welcomeText">Connect, chat, and collaborate in real time.</p>
+          </div>
+        </header>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <div id="typingIndicator" class="typing-indicator"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Write a message..."
+            autocomplete="off"
+            maxlength="1200"
+            required
+          />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+
+    <div id="onboardingModal" class="onboarding-modal">
+      <form id="onboardingForm" class="onboarding-card">
+        <h2>Welcome to ChatterUp</h2>
+        <p>Tell us your name so others can recognize you.</p>
+        <input id="nameInput" type="text" placeholder="Your name" maxlength="40" required />
+        <button type="submit">Join Chat</button>
+      </form>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
